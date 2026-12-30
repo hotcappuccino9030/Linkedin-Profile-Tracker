@@ -280,7 +280,7 @@ async function handleRequest(request, response) {
     return;
   }
   try {
-    const filePath = path.join(__dirname, asset[0]);
+    const filePath = path.join(__dirname, "public", asset[0]);
     const contents = await fs.readFile(filePath);
     response.writeHead(200, {
       "Content-Type": asset[1],

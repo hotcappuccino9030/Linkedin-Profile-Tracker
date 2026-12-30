@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f7f5">
+    <title>LinkedIn Profile Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <section class="login-page" id="login-page" aria-labelledby="login-title">
+      <form class="login-card" id="login-form">
+        <h1 id="login-title">Profile workspace</h1>
+        <p>Enter the shared password to open the profile sheet.</p>
+        <label for="shared-password">Shared password</label>
+        <input id="shared-password" type="password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">Sign in</button>
+        <p id="login-status" class="login-status" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <main class="profiles-page" id="profiles-page" aria-labelledby="profile-directory-title" hidden>
+      <div class="profile-directory-heading">
+        <div>
+          <h2 id="profile-directory-title">Profile directory</h2>
+          <p>Click a cell to edit it directly in the sheet.</p>
+        </div>
+        <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+      </div>
+
+      <div class="profile-directory-tools">
+        <div class="profile-filter-tabs" role="group" aria-label="Filter profiles">
+          <button type="button" class="profile-filter active" data-profile-filter="all">All profiles</button>
+          <button type="button" class="profile-filter" data-profile-filter="Pending">Pending</button>
+          <button type="button" class="profile-filter" data-profile-filter="Completed">Completed</button>
+          <button type="button" class="profile-filter" data-profile-filter="Failed">Failed</button>
+        </div>
+        <div class="profile-actions-toolbar">
+          <label class="secondary-button import-profiles-button">Import CSV
+            <input id="import-profiles-file" type="file" accept=".csv,text/csv" hidden>
+          </label>
+          <button class="secondary-button" id="export-profiles-button" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="profile-workspace-grid">
+        <section class="profile-sheet" aria-label="Profile sheet">
+          <div class="profile-list-heading">
+            <span id="profile-count" class="profile-count"></span>
+            <span id="profile-save-status" class="profile-save-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="profile-table-wrap">
+            <table class="profile-table">
+              <thead><tr><th>No.</th><th>Date</th><th>Country</th><th>Profile</th><th>Recruiter</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="profile-table-body"></tbody>
+            </table>
+            <p class="profile-empty" id="profile-empty">No profiles saved yet.</p>
+          </div>
+        </section>
+
+        <aside class="profile-entry-panel" aria-labelledby="new-profile-title">
+          <h2 id="new-profile-title">Add a new profile</h2>
+          <p>Check the profile URL first. If it is not listed, add the remaining details.</p>
+          <form id="new-profile-form">
+            <label>Profile link<input name="profileLink" type="url" required placeholder="https://www.linkedin.com/in/..."></label>
+            <p id="new-profile-status" class="new-profile-status" role="status" aria-live="polite" hidden></p>
+            <div class="new-profile-details" id="new-profile-details" hidden>
+              <label>Date<input name="date" type="date" required></label>
+              <label>Country<input name="country" type="text" required placeholder="Type or select a country"></label>
+              <label>Recruiter LinkedIn link<input name="recruiterLink" type="url" placeholder="Optional"></label>
+              <label>Result
+                <select name="result">
+                  <option value="">Select result</option><option>Pending</option><option>Failed</option><option>Missed</option>
+                  <option>Canceled</option><option>Completed</option><option>Passed</option><option>Other</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">Add to sheet</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

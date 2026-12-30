@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/linkedin-profiles.json
+data/linkedin-profiles.json.tmp
+data/linkedin-profiles.csv
+data/linkedin-profiles.csv.tmp
+.vercel

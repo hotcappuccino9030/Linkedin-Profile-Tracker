@@ -3,7 +3,7 @@ const COUNTRY_OPTIONS = [
   "Argentina", "Australia", "Austria", "Bangladesh", "Belgium", "Bolivia", "Brazil", "Bulgaria",
   "Cambodia", "Cameroon", "Canada", "Chile", "China", "Colombia", "Costa Rica", "Egypt", "France",
   "Germany", "India", "Indonesia", "Japan", "Mexico", "Netherlands", "New Zealand", "Singapore",
-  "South Africa", "South Korea", "Spain", "United Kingdom", "United States", "Vietnam"
+  "South Africa", "Spain", "United Kingdom", "United States", "Vietnam"
 ];
 
 const elements = {

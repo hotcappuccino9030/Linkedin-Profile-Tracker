@@ -3,6 +3,8 @@ const path = require("node:path");
 const http = require("node:http");
 const { randomUUID } = require("node:crypto");
 const { handleAuth, isAuthenticated } = require("./lib/auth");
+const mysqlStore = require("./lib/mysql-store");
+const databaseProfileApi = require("./api/profiles");
 
 const HOST = process.env.HOST || "0.0.0.0";
 const PORT = Number(process.env.PORT || 8000);
@@ -154,6 +156,10 @@ async function readJsonBody(request) {
 }
 
 async function handleProfileApi(request, response) {
+  if (mysqlStore.isConfigured()) {
+    await databaseProfileApi(request, response);
+    return;
+  }
   try {
     let profiles = await readProfiles();
     if (request.method === "GET") {
